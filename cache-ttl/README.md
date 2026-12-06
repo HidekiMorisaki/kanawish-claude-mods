@@ -44,7 +44,7 @@ Marks are saved per session in the mod store, and the session that owns a row do
 
 Cache TTL skips a refresh while the main conversation is working, while a subagent is running or finished, while Claude Code waits for input or permission, and when it sees more than one TTL in a request. A 429, 401, or 403 on a main-conversation refresh releases every kept row in that session.
 
-A session's marks are released after 4 hours without a prompt in that session; each prompt you send starts the 4 hours again. Ending or switching the session, or entering `/cache-ttl off`, also releases them. Pressing Stop cancels a refresh under way and keeps the marks.
+A session's marks are released after 4 hours without a prompt in that session; each prompt you send starts the 4 hours again. Ending the session, starting a new one with `/clear`, or entering `/cache-ttl off` also releases them. Moving to another session with `--resume` leaves the old session's marks in the mod store, but nothing refreshes them any longer. Pressing Stop cancels a refresh under way and keeps the marks.
 
 Cache reads and short replies are billed and count toward your usage limits. A conversation whose cache has expired can still be resumed with `--resume`.
 

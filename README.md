@@ -16,7 +16,9 @@ claude plugin install session-hud@kanawish-mods
 
 A compact strip above the prompt with your Git branch, context usage against a target you choose, and weekly account usage. Select `Details` for a full context breakdown, five-hour and weekly limits, and session cost.
 
-![Session HUD telemetry strip above the prompt](./docs/images/session-hud.png)
+![Session HUD telemetry strip above the prompt](./docs/assets/session-hud.png)
+
+The image shows Session HUD in Claude Desktop. Exact spacing and colors can vary by platform and Claude version.
 
 ```bash
 claude plugin install session-hud@kanawish-mods
@@ -39,8 +41,6 @@ claude plugin install cache-ttl@kanawish-mods
 ```
 
 [Read the Cache TTL guide](./cache-ttl/README.md)
-
-The image shows Session HUD in Claude Desktop. Exact spacing and colors can vary by platform and Claude version.
 
 ## What is a mod?
 
@@ -289,7 +289,7 @@ claude plugin validate ./path-to-mod
 
 Read the reported handlers and API calls, then inspect the source. A mod can potentially read files and environment variables, start processes, make network requests, observe prompts and tool calls, alter session behavior, and spend model usage.
 
-The mods are intentionally small enough to inspect directly. Session HUD runs Git in the session's repository to read the current branch. Cache TTL shares session IDs, short agent IDs, and TTL state with other local sessions through the mod store; for rows you mark Keep warm, it sends short model requests and messages to idle subagents, which use model usage.
+The mods are intentionally small enough to inspect directly. Session HUD runs Git in the session's repository to read the current branch. Cache TTL shares session IDs, agent IDs and types, TTL state, and which rows are kept warm with other local sessions through the mod store; for rows you mark Keep warm, it sends short model requests and messages to idle subagents, which use model usage.
 
 ## Documentation
 

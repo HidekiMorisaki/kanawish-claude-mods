@@ -4,7 +4,7 @@
 
 Session HUD draws a compact telemetry strip above the prompt with the current Git branch, context usage, a visual progress bar, and overall weekly account usage.
 
-![Session HUD telemetry strip showing branch and context usage](../docs/images/session-hud.png)
+![Session HUD telemetry strip showing branch and context usage](../docs/assets/session-hud.png)
 
 - Git branch, with a yellow warning when you are on `main`, `master`, or a detached HEAD
 - Context usage against a personal target you set
@@ -28,7 +28,7 @@ The branch signal and name appear first. Working branches use green. `main` and 
 
 The context meter carries the strongest visual weight, followed by the compact `Week` label for overall seven-day account usage. Select `Details` to open Session Details. Its context-budget summary shows how much context is used, the percentage of the personal target, and how much headroom remains. The pane also shows:
 
-<img src="../docs/images/session-hud-details.png" alt="Session Details showing context headroom, cost, and context makeup" width="360">
+<img src="../docs/assets/session-hud-details.png" alt="Session Details showing context headroom, cost, and context makeup" width="360">
 
 - Five-hour account usage with its reset time
 - Weekly account usage with its reset time
