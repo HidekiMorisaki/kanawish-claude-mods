@@ -1,13 +1,13 @@
-# Traversy Claude Mods
+# Kanawish Claude Mods
 
 Four small Claude Code mods for long sessions: a telemetry strip above the prompt, cleaner tool-use cards in the transcript, suggested next prompts after each turn, and a VS Code style Source Control pane beside the chat. All four work in the terminal and in the Code tab of Claude Desktop.
 
 ```bash
-claude plugin marketplace add bradtraversy/traversy-claude-mods
-claude plugin install session-hud@traversy-mods
-claude plugin install tool-cards@traversy-mods
-claude plugin install next-steps@traversy-mods
-claude plugin install source-control@traversy-mods
+claude plugin marketplace add HidekiMorisaki/kanawish-claude-mods
+claude plugin install session-hud@kanawish-mods
+claude plugin install tool-cards@kanawish-mods
+claude plugin install next-steps@kanawish-mods
+claude plugin install source-control@kanawish-mods
 ```
 
 These go with the following [YouTube Video](https://youtu.be/uizaxuzgEAk)
@@ -24,7 +24,7 @@ A compact strip above the prompt with your Git branch, context usage against a t
 ![Session HUD telemetry strip above the prompt](./docs/images/session-hud.png)
 
 ```bash
-claude plugin install session-hud@traversy-mods
+claude plugin install session-hud@kanawish-mods
 ```
 
 [Read the Session HUD guide](./session-hud/README.md)
@@ -36,7 +36,7 @@ Replaces Claude Code's tool-use rows with clean cards that show the action, stat
 ![Tool Cards showing a completed Bash command](./docs/images/tool-cards.png)
 
 ```bash
-claude plugin install tool-cards@traversy-mods
+claude plugin install tool-cards@kanawish-mods
 ```
 
 [Read the Tool Cards guide](./tool-cards/README.md)
@@ -46,7 +46,7 @@ claude plugin install tool-cards@traversy-mods
 After each turn, two or three likely next prompts appear above the prompt. On the desktop each one is a button that drafts it into the prompt box. In the terminal, press 1, 2 or 3 in an empty prompt. Each suggestion round is one small Haiku call. A fork of [next-steps](https://github.com/hamzafer/claude-code-mods/tree/main/mods/next-steps) by [Hamza Zafar](https://github.com/hamzafer), with desktop buttons added.
 
 ```bash
-claude plugin install next-steps@traversy-mods
+claude plugin install next-steps@kanawish-mods
 ```
 
 [Read the Next Steps guide](./next-steps/README.md)
@@ -58,7 +58,7 @@ A pane beside the chat modeled on VS Code's Source Control view. It lists staged
 <img src="./docs/images/source-control.png" alt="Source Control pane with changed files, file icons, and the commit graph with an expanded commit" width="360">
 
 ```bash
-claude plugin install source-control@traversy-mods
+claude plugin install source-control@kanawish-mods
 ```
 
 [Read the Source Control guide](./source-control/README.md)
@@ -106,22 +106,22 @@ In the desktop Code tab, enter `/status` and check the Claude Code version.
 Run this in your shell:
 
 ```bash
-claude plugin marketplace add bradtraversy/traversy-claude-mods
+claude plugin marketplace add HidekiMorisaki/kanawish-claude-mods
 ```
 
 You can also enter this in a Claude Code session:
 
 ```text
-/plugin marketplace add bradtraversy/traversy-claude-mods
+/plugin marketplace add HidekiMorisaki/kanawish-claude-mods
 ```
 
 ### 2. Install the mods you want
 
 ```bash
-claude plugin install session-hud@traversy-mods
-claude plugin install tool-cards@traversy-mods
-claude plugin install next-steps@traversy-mods
-claude plugin install source-control@traversy-mods
+claude plugin install session-hud@kanawish-mods
+claude plugin install tool-cards@kanawish-mods
+claude plugin install next-steps@kanawish-mods
+claude plugin install source-control@kanawish-mods
 ```
 
 Inside an interactive session, the same commands start with `/plugin install` instead of `claude plugin install`.
@@ -160,8 +160,8 @@ You do not need Node.js, a bundler, or a dependency installation. Claude Code lo
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/bradtraversy/traversy-claude-mods.git
-cd traversy-claude-mods
+git clone https://github.com/HidekiMorisaki/kanawish-claude-mods.git
+cd kanawish-claude-mods
 ```
 
 ### 2. Validate the marketplace and the mods
@@ -169,9 +169,6 @@ cd traversy-claude-mods
 ```bash
 claude plugin validate .
 claude plugin validate ./session-hud
-claude plugin validate ./tool-cards
-claude plugin validate ./next-steps
-claude plugin validate ./source-control
 ```
 
 Validation reads the mod without executing it. Review the reported `hooks:` and `calls:` lines to see what it handles and which Claude Code APIs it uses.
@@ -180,9 +177,6 @@ Validation reads the mod without executing it. Review the reported `hooks:` and 
 
 ```bash
 claude plugin test ./session-hud
-claude plugin test ./tool-cards
-claude plugin test ./next-steps
-claude plugin test ./source-control
 ```
 
 The interface tests mount each mod on simulated terminal and desktop surfaces.
@@ -195,21 +189,15 @@ claude --plugin-dir ./session-hud
 
 Claude Code watches a directory loaded with `--plugin-dir` and reloads the hooks module after changes. Run `/plugin` to confirm that the mod loaded.
 
-Repeat the flag to load both:
-
-```bash
-claude --plugin-dir ./session-hud --plugin-dir ./tool-cards
-```
-
 ### 5. Use the local checkout in terminal and desktop
 
 Register the clone itself as a local marketplace:
 
 ```bash
-claude plugin marketplace add /absolute/path/to/traversy-claude-mods
+claude plugin marketplace add /absolute/path/to/kanawish-claude-mods
 ```
 
-Then install the mods from `traversy-mods`. Claude Code runs a copy of each mod taken at install or update time, keyed by its `version`, not the folder itself. To load an edit, bump the mod's `version` in `.claude-plugin/plugin.json`, then run `claude plugin marketplace update traversy-mods` and `claude plugin update <mod>@traversy-mods`, and start a new session. For quick iteration without version bumps, use `--plugin-dir` as in step 4.
+Then install the mods from `kanawish-mods`. Claude Code runs a copy of each mod taken at install or update time, keyed by its `version`, not the folder itself. To load an edit, bump the mod's `version` in `.claude-plugin/plugin.json`, then run `claude plugin marketplace update kanawish-mods` and `claude plugin update <mod>@kanawish-mods`, and start a new session. For quick iteration without version bumps, use `--plugin-dir` as in step 4.
 
 This is the easiest development setup for sharing the exact same working directory between terminal sessions and local desktop Code sessions.
 
@@ -268,7 +256,7 @@ Tests import from `claude-code/testing`. They fire events without running a real
 Update one installed mod from the shell:
 
 ```bash
-claude plugin update session-hud@traversy-mods
+claude plugin update session-hud@kanawish-mods
 ```
 
 Then restart the session or enter `/reload-plugins`.
@@ -282,8 +270,8 @@ Open `/plugin`, select the Installed tab, and disable or uninstall the mod.
 From the shell:
 
 ```bash
-claude plugin disable session-hud@traversy-mods
-claude plugin uninstall session-hud@traversy-mods
+claude plugin disable session-hud@kanawish-mods
+claude plugin uninstall session-hud@kanawish-mods
 ```
 
 ## Troubleshooting
@@ -330,7 +318,3 @@ The mods are intentionally small enough to inspect directly. Next Steps sends yo
 - [Test a mod](https://code.claude.com/docs/en/plugins/mods/test)
 - [Create a plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace)
 - [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace)
-
-## License
-
-MIT

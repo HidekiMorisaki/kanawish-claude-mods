@@ -16,8 +16,8 @@ Session HUD draws a compact telemetry strip above the prompt with the current Gi
 Add the marketplace once, then install the mod:
 
 ```bash
-claude plugin marketplace add bradtraversy/traversy-claude-mods
-claude plugin install session-hud@traversy-mods
+claude plugin marketplace add HidekiMorisaki/kanawish-claude-mods
+claude plugin install session-hud@kanawish-mods
 ```
 
 Restart the session or enter `/reload-plugins` after installation. Run `/plugin` to confirm it is enabled.
@@ -71,7 +71,7 @@ The meter is green below 70 percent, yellow from 70 through 89 percent, and red 
 ## Uninstall
 
 ```bash
-claude plugin uninstall session-hud@traversy-mods
+claude plugin uninstall session-hud@kanawish-mods
 ```
 
 ## Source

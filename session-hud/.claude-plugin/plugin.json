@@ -1,8 +1,8 @@
 {
   "name": "session-hud",
-  "version": "0.5.5",
+  "version": "0.1.0",
   "description": "Shows branch safety, context headroom, and account usage in a compact session telemetry strip",
-  "author": { "name": "Brad Traversy" },
+  "author": { "name": "Kanawish" },
   "userConfig": {
     "context_max_tokens": {
       "type": "number",

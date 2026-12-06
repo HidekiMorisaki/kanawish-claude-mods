@@ -1,29 +1,14 @@
 {
-  "name": "traversy-mods",
-  "description": "Personal Claude Code mods from Brad Traversy",
+  "name": "kanawish-mods",
+  "description": "Claude Code mods from Kanawish",
   "owner": {
-    "name": "Brad Traversy"
+    "name": "Hideki Morisaki"
   },
   "plugins": [
     {
       "name": "session-hud",
       "source": "./session-hud",
       "description": "Shows branch safety, context headroom, and account usage in a compact session telemetry strip"
-    },
-    {
-      "name": "tool-cards",
-      "source": "./tool-cards",
-      "description": "Replaces tool-use rows with diagnostic cards that show status, timing, results, and details"
-    },
-    {
-      "name": "next-steps",
-      "source": "./next-steps",
-      "description": "Suggests 2 or 3 likely next prompts after each turn, as buttons on the desktop and numbered picks in the terminal"
-    },
-    {
-      "name": "source-control",
-      "source": "./source-control",
-      "description": "A Source Control pane beside the chat, modeled on VS Code: changes, stage, discard, commit, and the commit graph"
     }
   ]
 }
