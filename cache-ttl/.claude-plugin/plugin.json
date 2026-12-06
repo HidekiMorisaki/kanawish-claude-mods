@@ -1,5 +1,5 @@
 {
   "name": "cache-ttl",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Show Claude Code prompt-cache deadlines and optionally refresh observed prefixes."
 }
