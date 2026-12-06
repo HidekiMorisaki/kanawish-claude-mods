@@ -525,6 +525,9 @@ export function register(on) {
     if (e.props.placement === 'widget') return openButton($, e, 'Cache TTL')
     const { Box, Text } = $.ui.resolve(e)
     const isTerminal = e.surface === 'terminal'
+    // Every bar takes the same width, a share of the pane, so bars line up
+    // whatever follows them (a time, a result, a Keep warm button).
+    const barWidth = Math.max(6, Math.floor(e.props.bodyColumns * 0.4))
     const now = await $.clock.now()
     const groups = [
       { ...own, title: 'This session' },
@@ -567,7 +570,7 @@ export function register(on) {
         // first, then the label and time left, the last result and the toggle.
         const filled = left > 0 && ttl ? Math.round(Math.min(left, ttl) * 100 / ttl) : 0
         lines.push(Box({ gap: 1, alignItems: 'center', children: [
-          Box({ flexGrow: 1, minWidth: 6, height: 1, backgroundColor: 'subtle', overflow: 'hidden', children:
+          Box({ width: barWidth, flexShrink: 0, height: 1, backgroundColor: 'subtle', overflow: 'hidden', children:
             filled > 0 ? [Box({ width: Math.max(filled, 1) + '%', height: 1, backgroundColor: color })] : []
           }),
           Box({ flexShrink: 0, children: [Text({ color, children: [row.label + ' ' + remaining] })] }),

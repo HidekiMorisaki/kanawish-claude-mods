@@ -125,6 +125,9 @@ test('the desktop pane draws a Progress bar, not glyphs', async ($, on) => {
   expect(tree).toContain('"width":"40%"')
   expect(await pane.find({ type: 'Text', text: 'Main 2:00' })).toBeDefined()
   expect(await pane.find({ type: 'Text', text: /idle/ })).toBeUndefined()
+  // Every bar is as wide as every other: 40% of the 60-column pane.
+  const bars = tree.match(/"width":24,"flexShrink":0/g) ?? []
+  expect(bars.length).toBe(2)
   expect(tree).not.toMatch(/█|░/)
   await pane.unmount()
 
