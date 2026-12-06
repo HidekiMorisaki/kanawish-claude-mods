@@ -1,6 +1,6 @@
 # Kanawish Claude Mods
 
-Four small Claude Code mods for long sessions: a telemetry strip above the prompt, cleaner tool-use cards in the transcript, suggested next prompts after each turn, and a VS Code style Source Control pane beside the chat. All four work in the terminal and in the Code tab of Claude Desktop.
+A small Claude Code mod for long sessions: a telemetry strip above the prompt. It works in the terminal and in the Code tab of Claude Desktop.
 
 ```bash
 claude plugin marketplace add HidekiMorisaki/kanawish-claude-mods
@@ -82,9 +82,6 @@ You can also enter this in a Claude Code session:
 
 ```bash
 claude plugin install session-hud@kanawish-mods
-claude plugin install tool-cards@kanawish-mods
-claude plugin install next-steps@kanawish-mods
-claude plugin install source-control@kanawish-mods
 ```
 
 Inside an interactive session, the same commands start with `/plugin install` instead of `claude plugin install`.
@@ -111,10 +108,6 @@ For the desktop app:
 4. Enter `/plugin` and confirm the mod is listed as active.
 
 You can also use the desktop plugin manager. Click the plus button beside the prompt, choose Plugins, and use Manage plugins to enable or disable an installed mod.
-
-## How the mods work together
-
-Tool Cards owns tool-use rows in the transcript. Session HUD and Next Steps share the band above the prompt: each passes on what the other draws, so the suggestions sit above the telemetry strip. Source Control draws in its own pane beside the chat and does not touch the transcript or the band.
 
 ## Develop locally from scratch
 
@@ -272,7 +265,7 @@ claude plugin validate ./path-to-mod
 
 Read the reported handlers and API calls, then inspect the source. A mod can potentially read files and environment variables, start processes, make network requests, observe prompts and tool calls, alter session behavior, and spend model usage.
 
-The mods are intentionally small enough to inspect directly. Next Steps sends your last few messages to Haiku after each turn. Source Control runs Git in the session's repository, reads the vscode-icons theme from `~/.vscode/extensions`, and starts VS Code when you click a file.
+The mod is intentionally small enough to inspect directly.
 
 ## Documentation
 
