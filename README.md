@@ -26,13 +26,13 @@ claude plugin install session-hud@kanawish-mods
 
 ### [Cache TTL](./cache-ttl/README.md)
 
-A pane that counts down the prompt-cache deadline for the main conversation and each running subagent, and lists other local sessions that load the same mod. Display only by default. Enter `/cache-ttl on [minutes]` to send short keepalive requests about 30 seconds before a cache expires, for up to 240 minutes and 24 requests per activation.
+A pane that counts down the prompt-cache deadline for the main conversation and each running subagent, and lists other local sessions that load the same mod. Display only by default. Select `Keep warm` on the 1-hour caches you still need, in this session or another, and Cache TTL sends a short request about 30 seconds before each expires, until 4 hours pass without a prompt in that session. In Claude Desktop, the `Details` button in its row above the prompt opens the pane.
 
 | Command | Action |
 | --- | --- |
 | `/cache-ttl show` | Open the TTL pane |
-| `/cache-ttl on 120` | Enable keepalive requests for 120 minutes in this session (1–240, default 120) |
-| `/cache-ttl off` | Stop keepalive requests in this session |
+| `/cache-ttl on` | Keep this session's main conversation warm (1-hour caches only) |
+| `/cache-ttl off` | Stop keeping any row of this session warm |
 
 ```bash
 claude plugin install cache-ttl@kanawish-mods
@@ -127,7 +127,7 @@ You can also use the desktop plugin manager. Click the plus button beside the pr
 
 ## How the mods work together
 
-Session HUD draws in the band above the prompt and passes on whatever other mods draw there. Cache TTL draws in its own pane and registers the `/cache-ttl` command. It does not touch the transcript or the band, so the two can run side by side.
+Session HUD and Cache TTL each draw their own row in the band above the prompt: Session HUD its telemetry strip, Cache TTL (in Claude Desktop only) the time left on the cache and a `Details` button that opens its pane. Cache TTL also registers the `/cache-ttl` command. Neither touches the transcript, so the two can run side by side.
 
 ## Develop locally from scratch
 
@@ -157,7 +157,7 @@ claude plugin test ./session-hud
 claude plugin test ./cache-ttl
 ```
 
-The interface tests mount each mod on simulated terminal and desktop surfaces. Keepalive requests need a real session; check them by hand as described in the Cache TTL guide.
+The interface tests mount each mod on simulated terminal and desktop surfaces. Keep warm refreshes need a real session; check them by hand as described in the Cache TTL guide.
 
 ### 4. Load one mod for a development session
 
@@ -289,7 +289,7 @@ claude plugin validate ./path-to-mod
 
 Read the reported handlers and API calls, then inspect the source. A mod can potentially read files and environment variables, start processes, make network requests, observe prompts and tool calls, alter session behavior, and spend model usage.
 
-The mods are intentionally small enough to inspect directly. Session HUD runs Git in the session's repository to read the current branch. Cache TTL shares session IDs, short agent IDs, and TTL state with other local sessions through the mod store; when keepalive is on, it sends short model requests and messages to idle subagents, which use model usage.
+The mods are intentionally small enough to inspect directly. Session HUD runs Git in the session's repository to read the current branch. Cache TTL shares session IDs, short agent IDs, and TTL state with other local sessions through the mod store; for rows you mark Keep warm, it sends short model requests and messages to idle subagents, which use model usage.
 
 ## Documentation
 
