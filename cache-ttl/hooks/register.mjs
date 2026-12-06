@@ -570,14 +570,19 @@ export function register(on) {
         // first, then the label and time left, the last result and the toggle.
         const filled = left > 0 && ttl ? Math.round(Math.min(left, ttl) * 100 / ttl) : 0
         lines.push(Box({ gap: 1, alignItems: 'center', children: [
-          Box({ width: barWidth, flexShrink: 0, height: 1, backgroundColor: 'subtle', overflow: 'hidden', children:
+          // minWidth as well: a row too wide for the pane (Stop keeping is
+          // longer than Keep warm) shrinks a bar that has only width.
+          Box({ width: barWidth, minWidth: barWidth, flexShrink: 0, height: 1, backgroundColor: 'subtle', overflow: 'hidden', children:
             filled > 0 ? [Box({ width: Math.max(filled, 1) + '%', height: 1, backgroundColor: color })] : []
           }),
-          Box({ flexShrink: 0, children: [Text({ color, children: [row.label + ' ' + remaining] })] }),
+          // When the row runs short, the label gives way, never the bar.
+          Box({ flexShrink: 1, minWidth: 0, overflow: 'hidden', children: [
+            Text({ color, wrap: 'truncate-end', children: [row.label + ' ' + remaining] })
+          ] }),
           ...(row.outcome ? [Box({ flexShrink: 1, minWidth: 0, overflow: 'hidden', children: [
             Text({ color: 'inactive', wrap: 'truncate-end', children: [row.outcome] })
           ] })] : []),
-          ...toggle
+          ...(toggle.length ? [Box({ flexShrink: 0, children: toggle })] : [])
         ] }))
       }
     }
