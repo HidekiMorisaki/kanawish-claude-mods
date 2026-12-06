@@ -5,9 +5,6 @@ Four small Claude Code mods for long sessions: a telemetry strip above the promp
 ```bash
 claude plugin marketplace add HidekiMorisaki/kanawish-claude-mods
 claude plugin install session-hud@kanawish-mods
-claude plugin install tool-cards@kanawish-mods
-claude plugin install next-steps@kanawish-mods
-claude plugin install source-control@kanawish-mods
 ```
 
 These go with the following [YouTube Video](https://youtu.be/uizaxuzgEAk)
@@ -28,40 +25,6 @@ claude plugin install session-hud@kanawish-mods
 ```
 
 [Read the Session HUD guide](./session-hud/README.md)
-
-### [Tool Cards](./tool-cards/README.md)
-
-Replaces Claude Code's tool-use rows with clean cards that show the action, status, tool, timing, and result. Output stays collapsed behind `Details` until you want it, and failures open automatically.
-
-![Tool Cards showing a completed Bash command](./docs/images/tool-cards.png)
-
-```bash
-claude plugin install tool-cards@kanawish-mods
-```
-
-[Read the Tool Cards guide](./tool-cards/README.md)
-
-### [Next Steps](./next-steps/README.md)
-
-After each turn, two or three likely next prompts appear above the prompt. On the desktop each one is a button that drafts it into the prompt box. In the terminal, press 1, 2 or 3 in an empty prompt. Each suggestion round is one small Haiku call. A fork of [next-steps](https://github.com/hamzafer/claude-code-mods/tree/main/mods/next-steps) by [Hamza Zafar](https://github.com/hamzafer), with desktop buttons added.
-
-```bash
-claude plugin install next-steps@kanawish-mods
-```
-
-[Read the Next Steps guide](./next-steps/README.md)
-
-### [Source Control](./source-control/README.md)
-
-A pane beside the chat modeled on VS Code's Source Control view. It lists staged and unstaged changes with the same file icons VS Code shows, stages, unstages, discards and commits, and draws the commit graph with your branch and its upstream labeled. Click a file to see its diff in a pane of its own, or in VS Code if you prefer, and click a commit to see its files and what it changed in each.
-
-<img src="./docs/images/source-control.png" alt="Source Control pane with changed files, file icons, and the commit graph with an expanded commit" width="360">
-
-```bash
-claude plugin install source-control@kanawish-mods
-```
-
-[Read the Source Control guide](./source-control/README.md)
 
 The images show the mods in Claude Desktop. Exact spacing and colors can vary by platform and Claude version.
 
