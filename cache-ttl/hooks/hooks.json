@@ -1,0 +1,4 @@
+{
+  "description": "Cache TTL pane and request observer",
+  "modules": ["./register.mjs"]
+}
