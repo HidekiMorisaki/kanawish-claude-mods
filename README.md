@@ -1,13 +1,11 @@
 # Kanawish Claude Mods
 
-Four small Claude Code mods for long sessions: a telemetry strip above the prompt, cleaner tool-use cards in the transcript, suggested next prompts after each turn, and a VS Code style Source Control pane beside the chat. All four work in the terminal and in the Code tab of Claude Desktop.
+Two small Claude Code mods for long sessions: a telemetry strip above the prompt, and a pane that counts down prompt-cache deadlines. Both work in the terminal and in the Code tab of Claude Desktop.
 
 ```bash
 claude plugin marketplace add HidekiMorisaki/kanawish-claude-mods
 claude plugin install session-hud@kanawish-mods
 ```
-
-These go with the following [YouTube Video](https://youtu.be/uizaxuzgEAk)
 
 > [!IMPORTANT]
 > Mods run inside Claude Code with your user permissions. They can see session events, start processes, access files, and make network requests. Read the source before installing any mod, including these.
@@ -26,7 +24,23 @@ claude plugin install session-hud@kanawish-mods
 
 [Read the Session HUD guide](./session-hud/README.md)
 
-The images show the mods in Claude Desktop. Exact spacing and colors can vary by platform and Claude version.
+### [Cache TTL](./cache-ttl/README.md)
+
+A pane that counts down the prompt-cache deadline for the main conversation and each running subagent, and lists other local sessions that load the same mod. Display only by default. Enter `/cache-ttl on [minutes]` to send short keepalive requests about 30 seconds before a cache expires, for up to 240 minutes and 24 requests per activation.
+
+| Command | Action |
+| --- | --- |
+| `/cache-ttl show` | Open the TTL pane |
+| `/cache-ttl on 120` | Enable keepalive requests for 120 minutes in this session (1–240, default 120) |
+| `/cache-ttl off` | Stop keepalive requests in this session |
+
+```bash
+claude plugin install cache-ttl@kanawish-mods
+```
+
+[Read the Cache TTL guide](./cache-ttl/README.md)
+
+The image shows Session HUD in Claude Desktop. Exact spacing and colors can vary by platform and Claude version.
 
 ## What is a mod?
 
@@ -52,6 +66,7 @@ Visual elements do not appear in the VS Code chat panel, `claude -p`, Agent SDK 
 
 - Claude Code 2.1.287 or newer for terminal use
 - A desktop app version that includes Claude Code 2.1.286 or newer for the Code tab
+- Claude Code 2.1.335 or newer for Cache TTL, in the terminal and in the Code tab
 - Git, so Claude Code can clone this marketplace
 
 Check your terminal version:
@@ -82,9 +97,7 @@ You can also enter this in a Claude Code session:
 
 ```bash
 claude plugin install session-hud@kanawish-mods
-claude plugin install tool-cards@kanawish-mods
-claude plugin install next-steps@kanawish-mods
-claude plugin install source-control@kanawish-mods
+claude plugin install cache-ttl@kanawish-mods
 ```
 
 Inside an interactive session, the same commands start with `/plugin install` instead of `claude plugin install`.
@@ -114,7 +127,7 @@ You can also use the desktop plugin manager. Click the plus button beside the pr
 
 ## How the mods work together
 
-Tool Cards owns tool-use rows in the transcript. Session HUD and Next Steps share the band above the prompt: each passes on what the other draws, so the suggestions sit above the telemetry strip. Source Control draws in its own pane beside the chat and does not touch the transcript or the band.
+Session HUD draws in the band above the prompt and passes on whatever other mods draw there. Cache TTL draws in its own pane and registers the `/cache-ttl` command. It does not touch the transcript or the band, so the two can run side by side.
 
 ## Develop locally from scratch
 
@@ -132,6 +145,7 @@ cd kanawish-claude-mods
 ```bash
 claude plugin validate .
 claude plugin validate ./session-hud
+claude plugin validate ./cache-ttl
 ```
 
 Validation reads the mod without executing it. Review the reported `hooks:` and `calls:` lines to see what it handles and which Claude Code APIs it uses.
@@ -140,9 +154,10 @@ Validation reads the mod without executing it. Review the reported `hooks:` and 
 
 ```bash
 claude plugin test ./session-hud
+claude plugin test ./cache-ttl
 ```
 
-The interface tests mount each mod on simulated terminal and desktop surfaces.
+The interface tests mount each mod on simulated terminal and desktop surfaces. Keepalive requests need a real session; check them by hand as described in the Cache TTL guide.
 
 ### 4. Load one mod for a development session
 
@@ -183,6 +198,8 @@ mod-name/
 │   └── mod-name.test.ts
 └── tsconfig.json
 ```
+
+Cache TTL is a smaller variant: its handlers live in a plain JavaScript `hooks/register.mjs`, and it has no `config.ts` or `tsconfig.json`.
 
 ### `plugin.json`
 
@@ -272,7 +289,7 @@ claude plugin validate ./path-to-mod
 
 Read the reported handlers and API calls, then inspect the source. A mod can potentially read files and environment variables, start processes, make network requests, observe prompts and tool calls, alter session behavior, and spend model usage.
 
-The mods are intentionally small enough to inspect directly. Next Steps sends your last few messages to Haiku after each turn. Source Control runs Git in the session's repository, reads the vscode-icons theme from `~/.vscode/extensions`, and starts VS Code when you click a file.
+The mods are intentionally small enough to inspect directly. Session HUD runs Git in the session's repository to read the current branch. Cache TTL shares session IDs, short agent IDs, and TTL state with other local sessions through the mod store; when keepalive is on, it sends short model requests and messages to idle subagents, which use model usage.
 
 ## Documentation
 
